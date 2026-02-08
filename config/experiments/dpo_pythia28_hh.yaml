@@ -1,0 +1,50 @@
+# Experiment: DPO training with Pythia-2.8B on Anthropic HH dataset
+# ==================================================================
+# Usage: python scripts/train.py --config config/experiments/dpo_pythia28_hh.yaml
+
+exp_name: "dpo_pythia28_hh"
+seed: 0
+debug: false
+
+datasets:
+  - hh
+
+model:
+  name_or_path: "EleutherAI/pythia-2.8b"
+  tokenizer_name_or_path: null
+  archive: null  # Set to path of SFT checkpoint, e.g., "./outputs/sft_run/LATEST/policy.pt"
+  policy_dtype: "float32"
+  reference_dtype: "float16"
+
+loss:
+  name: "dpo"
+  beta: 0.1
+  label_smoothing: 0.0
+  reference_free: false
+
+batch_size: 4
+eval_batch_size: 16
+lr: 5.0e-7
+optimizer: "RMSprop"
+warmup_steps: 150
+gradient_accumulation_steps: 1
+max_grad_norm: 10.0
+n_epochs: 1
+n_examples: null
+
+max_length: 512
+max_prompt_length: 256
+
+eval_every: 20000
+n_eval_examples: 256
+n_eval_model_samples: 16
+sample_during_eval: true
+do_first_eval: true
+
+wandb:
+  enabled: true
+  entity: null
+  project: "dpo-preference-training"
+minimum_log_interval_secs: 1.0
+
+output_dir: "./outputs"

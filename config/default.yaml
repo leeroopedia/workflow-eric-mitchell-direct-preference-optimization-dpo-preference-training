@@ -1,0 +1,60 @@
+# DPO Preference Training - Default Configuration
+# =================================================
+# This config mirrors the original DPO paper's settings.
+# Override any parameter via CLI: python scripts/train.py --config config/default.yaml --beta 0.1
+
+# ---- Experiment ----
+exp_name: "dpo_hh_default"
+seed: 0
+debug: false
+
+# ---- Dataset ----
+datasets:
+  - hh               # Options: hh (Anthropic HH), shp (Stanford Human Preferences), se (StackExchange)
+
+# ---- Model ----
+model:
+  name_or_path: "gpt2"          # HuggingFace model ID or local path
+  tokenizer_name_or_path: null   # If null, uses the model's tokenizer
+  archive: null                  # Path to SFT checkpoint (policy.pt); required for DPO training
+  policy_dtype: "float32"        # Dtype for the trainable policy model
+  reference_dtype: "float16"     # Dtype for the frozen reference model (can be lower precision)
+
+# ---- Loss ----
+loss:
+  name: "dpo"                    # Loss type: "dpo", "ipo", or "sft"
+  beta: 0.1                      # DPO temperature (controls KL divergence from reference; typical: 0.1-0.5)
+  label_smoothing: 0.0           # Conservative DPO noise parameter (0 = standard DPO)
+  reference_free: false          # If true, use uniform reference distribution instead of loaded reference model
+
+# ---- Training ----
+batch_size: 4
+eval_batch_size: 16
+lr: 5.0e-7
+optimizer: "RMSprop"
+warmup_steps: 150
+gradient_accumulation_steps: 1
+max_grad_norm: 10.0
+n_epochs: 1
+n_examples: null                 # If set, overrides n_epochs
+
+# ---- Sequence Lengths ----
+max_length: 512
+max_prompt_length: 256
+
+# ---- Evaluation ----
+eval_every: 20000
+n_eval_examples: 256
+n_eval_model_samples: 16
+sample_during_eval: true
+do_first_eval: true
+
+# ---- Logging ----
+wandb:
+  enabled: false                 # Set to true to enable W&B logging
+  entity: null
+  project: "dpo-preference-training"
+minimum_log_interval_secs: 1.0
+
+# ---- Output ----
+output_dir: "./outputs"          # Where to save checkpoints and logs

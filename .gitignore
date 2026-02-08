@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training outputs
+outputs/
+*.pt
+*.ckpt
+checkpoints/
+
+# Weights & Biases
+wandb/
+
+# Data caches
+.cache/
+*.cache
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
